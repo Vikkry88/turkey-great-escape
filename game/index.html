@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turkey's Great Escape — Thanksgiving 3D Run</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.min.js" } }
+</script>
+</head>
+<body>
+<canvas id="scene"></canvas>
+
+<div id="hud" class="hidden">
+  <!-- Top-left: mission card -->
+  <div class="panel" id="missionCard">
+    <div class="mission-title">🦃 TURKEY'S GREAT ESCAPE</div>
+    <div class="mission-detail" id="stageHint">Dodge the fences — grab the corn!</div>
+    <div class="mission-row"><span id="stageName">FARMYARD</span></div>
+    <div class="mission-row"><span id="progressLabel">ESCAPE: 0 / 1500 m</span></div>
+    <div class="bar"><div class="bar-fill progress" id="progressFill"></div></div>
+  </div>
+
+  <!-- Top-centre: farmer alert meter -->
+  <div class="panel" id="alertPanel">
+    <div id="alertLabel">FARMER PATROLLING</div>
+    <div class="bar alert-bar"><div class="alert-fill" id="alertFill"></div></div>
+    <div class="alert-sub">👨‍🌾 FARMER PROXIMITY</div>
+  </div>
+
+  <!-- Top-right: score, distance, best -->
+  <div class="panel" id="scorePanel">
+    <div class="score-line">SCORE <span id="score">00000</span></div>
+    <div class="score-line">DISTANCE <span id="distance">0 m</span></div>
+    <div class="score-line small">BEST <span id="best">0 m</span></div>
+    <div class="score-line">SPEED <span id="speed">0 km/h</span></div>
+    <div class="hearts" id="hearts">♥♥♥</div>
+  </div>
+
+  <!-- Bottom-right: minimap -->
+  <div class="panel" id="mapPanel">
+    <canvas id="minimap" width="220" height="64"></canvas>
+    <div class="map-label">FARM → WOODS · TURKEY 🟡 · FARMER 🔵</div>
+  </div>
+
+  <!-- Bottom-centre: controls -->
+  <div id="controlsHint">◀ ▶ / A D steer · SPACE jump · SHIFT dash · H hide in hay · P pause</div>
+
+  <!-- Warnings + toasts -->
+  <div id="warnText" class="hidden"></div>
+  <div id="toast" class="hidden"></div>
+</div>
+
+<!-- Full-screen overlay: title / pause / caught / escaped -->
+<div id="overlay">
+  <div class="overlay-inner">
+    <h1 id="overlayTitle">🦃 TURKEY'S GREAT ESCAPE</h1>
+    <div id="overlayBody"></div>
+    <div id="overlayHint"></div>
+    <button id="startBtn">▶ RUN FOR YOUR LIFE</button>
+    <button id="restartBtn" class="hidden">↻ RUN AGAIN</button>
+  </div>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
